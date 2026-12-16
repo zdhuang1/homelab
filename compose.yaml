@@ -1,0 +1,74 @@
+name: homelab
+
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:v2.10.0
+    container_name: homepage
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      HOMEPAGE_VAR_TAILNET_HOST: ${HOEMPAGE_VAR_TAILNET_HOST}
+      HOMEPAGE_ALLOWED_HOSTS: ${HOMEPAGE_ALLOWED_HOSTS}
+      PUID: ${PUID}
+      PGID: ${PGID}
+    volumes:
+      - ./homepage/config:/app/config
+    networks: [homelab]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 256M }
+
+  portainer:
+    image: portainer/portainer-ce:lts
+    container_name: portainer
+    ports:
+      - "127.0.0.1:9443:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+    networks: [homelab]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 256M }
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    container_name: uptime-kuma
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - uptime_kuma_data:/app/data
+    networks: [homelab]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 384M }
+
+  jellyfin:
+    image: jellyfin/jellyfin:12.4
+    container_name: jellyfin
+    user: "${PUID}:${PGID}"
+    ports:
+      - "127.0.0.1:8096:8096"
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - jellyfin_config:/config
+      - jellyfin_cache:/cache
+      - ${MEDIA_PATH}:/media:ro
+    networks: [homelab]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: { cpus: "3", memory: 2G }
+
+volumes:
+  portainer_data:
+  uptime_kuma_data:
+  jellyfin_config:
+  jellyfin_cache:
+
+networks:
+  homelab:

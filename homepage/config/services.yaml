@@ -1,0 +1,10 @@
+- Lab:
+    - Jellyfin:
+        href: https://{{HOMEPAGE_VAR_TAILNET_HOST}}:8096
+        description: Movies and shows
+    - Uptime Kuma:
+        href: https://{{HOMEPAGE_VAR_TAILNET_HOST}}:3001
+        description: Is everything up?
+    - Portainer:
+        href: https://{{HOMEPAGE_VAR_TAILNET_HOST}}:9443
+        description: Manage containers
