@@ -8,3 +8,13 @@
     - Portainer:
         href: https://{{HOMEPAGE_VAR_TAILNET_HOST}}:9443
         description: Manage containers
+
+    - AdGuard Home:
+        icon: adguard-home.png
+        href: http://localhost:3002
+        description: Ad blocking (admin opens on the PC only)
+        widget:
+          type: adguard
+          url: http://adguard:3000
+          username: "{{HOMEPAGE_VAR_ADGUARD_USER}}"
+          password: "{{HOMEPAGE_VAR_ADGUARD_PASS}}"
