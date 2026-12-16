@@ -7,7 +7,7 @@ services:
     ports:
       - "127.0.0.1:3000:3000"
     environment:
-      HOMEPAGE_VAR_TAILNET_HOST: ${HOEMPAGE_VAR_TAILNET_HOST}
+      HOMEPAGE_VAR_TAILNET_HOST: ${HOMEPAGE_VAR_TAILNET_HOST}
       HOMEPAGE_ALLOWED_HOSTS: ${HOMEPAGE_ALLOWED_HOSTS}
       PUID: ${PUID}
       PGID: ${PGID}
@@ -64,11 +64,28 @@ services:
       resources:
         limits: { cpus: "3", memory: 2G }
 
+  adguard:
+    image: adguard/adguardhome:v1.0.2
+    container_name: adguard
+    ports:
+      - "${TAILSCALE_IP}:53:53/udp"
+      - "${TAILSCALE_IP}:53:53/tcp"
+      - "127.0.0.1:3002:3000"
+    volumes:
+      - adguard_work:/opt/adguardhome/work
+      - adguard_conf:/opt/adguardhome/conf
+    networks: [homelab]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 256M }
 volumes:
   portainer_data:
   uptime_kuma_data:
   jellyfin_config:
   jellyfin_cache:
+  adguard_work:
+  adguard_conf:
 
 networks:
   homelab:

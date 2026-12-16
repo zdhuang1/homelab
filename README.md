@@ -38,8 +38,9 @@ flowchart LR
 | [Portainer CE](https://www.portainer.io) | Web UI for managing containers | 9443 | 0.5 CPU / 256 MB |
 | [Uptime Kuma](https://github.com/louislam/uptime-kuma) | Monitors that each service is up | 3001 | 0.5 CPU / 384 MB |
 | [Jellyfin](https://jellyfin.org) | Streams my media library | 8096 | 3 CPU / 2 GB |
+| [AdGuard Home](https://adguard.com/adguard-home/overview.html) | Blocks ads and trackers for my tailnet devices | 53 (Tailscale IP only), admin 3002 | 0.5 CPU / 256 MB |
 
-All ports bind to `127.0.0.1` only. Nothing listens on the LAN or the internet.
+All ports bind to `127.0.0.1` only, except AdGuard DNS (port 53), which binds only to the PC Tailscale IP. Nothing listens on the LAN or the internet.
 
 ## Design decisions
 
@@ -67,7 +68,7 @@ Then open `http://localhost:3000` on the PC. For remote access, install Tailscal
 ## Security
 
 - No router ports opened. Remote access only through Tailscale (no Funnel).
-- Every container port bound to `127.0.0.1`.
+- Every container port bound to `127.0.0.1`, except AdGuard DNS on the Tailscale IP.
 - Secrets and personal values kept in `.env` (git-ignored, `chmod 600`).
 - Media mounted **read-only** into Jellyfin.
 - Only Portainer gets the Docker socket, since it needs it to manage containers.
